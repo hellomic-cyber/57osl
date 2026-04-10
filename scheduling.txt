@@ -1,0 +1,295 @@
+Here is a **shortened (reduced) version of your lab experiment content** while keeping all the important points. You can directly write this in your lab record.
+
+---
+
+# Lab 8 & 9
+
+**Aim:**
+To write a C program to implement CPU Scheduling Algorithms:
+
+1. First Come First Serve (FCFS)
+2. Shortest Job First (SJF)
+3. Round Robin (RR)
+4. Priority Scheduling 
+
+---
+
+# Theory
+
+### 1. First Come First Serve (FCFS)
+
+In FCFS scheduling, processes are executed in the order they arrive in the ready queue. It is simple but may cause **convoy effect**, where short processes wait behind long processes.
+
+**Algorithm:**
+
+1. Start the program.
+2. Input number of processes and burst times.
+3. Set waiting time of first process = 0.
+4. Calculate waiting time and turnaround time for remaining processes.
+5. Compute average waiting time and turnaround time.
+6. Display results.
+7. Stop the program. 
+
+---
+
+### 2. Shortest Job First (SJF)
+
+SJF selects the process with the **smallest burst time** for execution. It provides minimum average waiting time.
+
+Types:
+
+* **Non-preemptive:** CPU cannot be taken from a running process.
+* **Preemptive (SRTF):** Process with the shortest remaining time gets CPU.
+
+**Algorithm:**
+
+1. Start the program.
+2. Input number of processes and burst times.
+3. Arrange processes in increasing order of burst time.
+4. Set waiting time of first process = 0.
+5. Calculate waiting time and turnaround time.
+6. Calculate average waiting time and turnaround time.
+7. Display results.
+8. Stop the program. 
+
+---
+
+### 3. Priority Scheduling
+
+Each process is assigned a **priority value**. The process with the **highest priority (smallest number)** executes first.
+
+Types:
+
+* Preemptive
+* Non-preemptive
+
+**Problem:** Starvation (low priority processes may wait indefinitely).
+**Solution:** Aging (priority increases with waiting time).
+
+**Algorithm:**
+
+1. Start the program.
+2. Input number of processes, burst time, and priority.
+3. Arrange processes based on priority.
+4. Set waiting time of first process = 0.
+5. Calculate waiting time and turnaround time.
+6. Calculate average waiting time and turnaround time.
+7. Display results.
+8. Stop the program. 
+
+---
+
+### 4. Round Robin Scheduling
+
+Each process is given a fixed CPU time called **time quantum**. If the process does not finish within that time, it is placed back in the ready queue.
+
+**Algorithm:**
+
+1. Start the program.
+2. Input number of processes, burst time, and time quantum.
+3. Calculate total burst time.
+4. If burst time ≤ time quantum, allocate CPU until completion.
+5. If burst time > time quantum, allocate CPU for one quantum and reduce remaining burst time.
+6. Repeat until all processes complete.
+7. Calculate average waiting time and turnaround time.
+8. Display results.
+9. Stop the program. 
+
+---
+
+✅ This version is **about 50–60% shorter**, cleaner, and **perfect for writing in lab records**.
+
+---
+
+If you want, I can also give you:
+
+* **Even shorter version (1–1.5 pages for lab file)**
+* **Conclusion + Viva questions your teacher may ask from this experiment**.
+
+
+// FCFS Scheduling Algorithm
+
+#include <stdio.h>
+
+int main() {
+    int n, i;
+    int bt[10], wt[10], tat[10];
+
+    printf("Enter number of processes: ");
+    scanf("%d", &n);
+
+    printf("Enter burst times:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &bt[i]);
+
+    wt[0] = 0; // First process waiting time = 0
+
+    // Calculate waiting time
+    for(i = 1; i < n; i++)
+        wt[i] = wt[i-1] + bt[i-1];
+
+    // Calculate turnaround time
+    for(i = 0; i < n; i++)
+        tat[i] = bt[i] + wt[i];
+
+    printf("\nProcess\tBT\tWT\tTAT\n");
+    for(i = 0; i < n; i++)
+        printf("P%d\t%d\t%d\t%d\n", i, bt[i], wt[i], tat[i]);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+// SJF Scheduling Algorithm (Non-Preemptive)
+
+#include <stdio.h>
+
+int main() {
+    int n, i, j;
+    int bt[10], wt[10], tat[10];
+
+    printf("Enter number of processes: ");
+    scanf("%d", &n);
+
+    printf("Enter burst times:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &bt[i]);
+
+    // Sort processes based on burst time
+    for(i = 0; i < n; i++) {
+        for(j = i+1; j < n; j++) {
+            if(bt[i] > bt[j]) {
+                int temp = bt[i];
+                bt[i] = bt[j];
+                bt[j] = temp;
+            }
+        }
+    }
+
+    wt[0] = 0;
+
+    for(i = 1; i < n; i++)
+        wt[i] = wt[i-1] + bt[i-1];
+
+    for(i = 0; i < n; i++)
+        tat[i] = bt[i] + wt[i];
+
+    printf("\nProcess\tBT\tWT\tTAT\n");
+    for(i = 0; i < n; i++)
+        printf("P%d\t%d\t%d\t%d\n", i, bt[i], wt[i], tat[i]);
+
+    return 0;
+}
+
+
+
+
+
+
+
+// Priority Scheduling Algorithm (Non-Preemptive)
+
+#include <stdio.h>
+
+int main() {
+    int n, i, j;
+    int bt[10], wt[10], tat[10], pr[10];
+
+    printf("Enter number of processes: ");
+    scanf("%d", &n);
+
+    printf("Enter burst times:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &bt[i]);
+
+    printf("Enter priorities (smaller number = higher priority):\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &pr[i]);
+
+    // Sort based on priority
+    for(i = 0; i < n; i++) {
+        for(j = i+1; j < n; j++) {
+            if(pr[i] > pr[j]) {
+                int temp = pr[i]; pr[i] = pr[j]; pr[j] = temp;
+
+                temp = bt[i]; bt[i] = bt[j]; bt[j] = temp;
+            }
+        }
+    }
+
+    wt[0] = 0;
+
+    for(i = 1; i < n; i++)
+        wt[i] = wt[i-1] + bt[i-1];
+
+    for(i = 0; i < n; i++)
+        tat[i] = bt[i] + wt[i];
+
+    printf("\nProcess\tBT\tPriority\tWT\tTAT\n");
+    for(i = 0; i < n; i++)
+        printf("P%d\t%d\t%d\t\t%d\t%d\n", i, bt[i], pr[i], wt[i], tat[i]);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+// Round Robin Scheduling Algorithm
+
+#include <stdio.h>
+
+int main() {
+    int n, i, tq, remain;
+    int bt[10], rt[10], wt = 0, tat = 0;
+
+    printf("Enter number of processes: ");
+    scanf("%d", &n);
+
+    printf("Enter burst times:\n");
+    for(i = 0; i < n; i++) {
+        scanf("%d", &bt[i]);
+        rt[i] = bt[i]; // remaining time
+    }
+
+    printf("Enter time quantum: ");
+    scanf("%d", &tq);
+
+    remain = n;
+    int time = 0;
+
+    while(remain > 0) {
+        for(i = 0; i < n; i++) {
+            if(rt[i] > 0) {
+                if(rt[i] <= tq) {
+                    time += rt[i];
+                    wt += time - bt[i];
+                    rt[i] = 0;
+                    remain--;
+                } else {
+                    time += tq;
+                    rt[i] -= tq;
+                }
+            }
+        }
+    }
+
+    tat = time;
+
+    printf("\nTotal Waiting Time = %d", wt);
+    printf("\nTotal Turnaround Time = %d\n", tat);
+
+    return 0;
+}

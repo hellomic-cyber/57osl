@@ -1,0 +1,171 @@
+Here is a **short lab experiment (Lab 5 – Process System Calls)** with your given programs included 👇
+
+---
+
+# 🧪 Lab 5
+
+**Aim:**
+To write C programs using process system calls: `fork()`, `wait()`, `kill()`.
+
+---
+
+# 📚 Theory (Very Short)
+
+* `fork()` → creates a new process
+* `wait()` → parent waits for child
+* `kill()` → sends signal to process
+* Parent & child run concurrently
+
+---
+
+# 💻 (a) Fork – Parent & Child
+
+```c
+// (a) fork() – Parent & Child info
+
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+    pid_t pid = fork();
+
+    if (pid == 0) {
+        printf("Child Process\n");
+        printf("PID = %d, Parent = %d\n", getpid(), getppid());
+    }
+    else {
+        printf("Parent Process\n");
+        printf("PID = %d, Child = %d\n", getpid(), pid);
+    }
+
+    return 0;
+}
+```
+
+---
+
+# 💻 (b) wait() System Call
+
+```c
+// (b) wait() example
+
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+int main() {
+    pid_t pid = fork();
+
+    if (pid == 0) {
+        printf("Child running\n");
+        sleep(2);
+        printf("Child exiting\n");
+    }
+    else {
+        wait(NULL);
+        printf("Parent resumes\n");
+    }
+
+    return 0;
+}
+```
+
+---
+
+# 💻 (c) kill() System Call
+
+```c
+// (c) kill() example
+
+#include <stdio.h>
+#include <unistd.h>
+#include <signal.h>
+
+int main() {
+    pid_t pid = fork();
+
+    if (pid == 0) {
+        while(1) {
+            printf("Child running...\n");
+            sleep(1);
+        }
+    }
+    else {
+        sleep(3);
+        kill(pid, SIGKILL);
+        printf("Child killed\n");
+    }
+
+    return 0;
+}
+```
+
+---
+
+# 💻 (d) Multiple fork()
+
+```c
+// (d) fork() multiple times
+
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+    fork();
+    fork();
+    fork();
+    printf("X\n");
+    return 0;
+}
+```
+
+👉 Output: prints **X 8 times** (2³ processes)
+
+---
+
+# 💻 (e) Fork Flow Example
+
+```c
+// (e) fork flow
+
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+    printf("Start\n");
+
+    fork();
+    printf("Middle\n");
+
+    fork();
+    printf("End\n");
+
+    return 0;
+}
+```
+
+---
+
+# 📊 Result
+
+Process creation and control using system calls was executed successfully.
+
+---
+
+# 🧠 Viva Tips
+
+* `fork()` returns 0 to child, PID to parent
+* Processes run independently
+* `wait()` avoids zombie process
+* Multiple `fork()` → exponential processes
+
+---
+
+✅ This is **short, clean, and includes all your given programs**
+
+---
+
+If you want, I can:
+
+* 🔥 Add **expected outputs for each (important for viva)**
+* 🔥 Make **ultra-short 1-page notes for all OS labs**

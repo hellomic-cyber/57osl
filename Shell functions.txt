@@ -1,0 +1,261 @@
+Shell functions
+Shell Scripting Concepts: Lecture Notes
+________________________________________
+1. Wildcards (Filename Substitution)
+Wildcards are used to match patterns in filenames, making it easy to work with multiple files.
+Example 1: Match all files
+ls *
+•	Explanation: 
+o	ls: Lists files and directories.
+o	*: Matches all files and directories in the current folder.
+•	Assume Directory Contains: 
+•	file1.txt  file2.log  dir1  dir2
+•	Output: 
+•	file1.txt  file2.log  dir1  dir2
+Example 2: Match files starting with a
+ls a*
+•	Explanation: 
+o	a*: Matches all files that start with a.
+•	Assume Directory Contains: 
+•	apple.txt  alpha.c  banana.log
+•	Output: 
+•	apple.txt  alpha.c
+Example 3: Match .txt files
+ls *.txt
+•	Explanation: 
+o	*.txt: Matches all files that end with .txt.
+•	Assume Directory Contains: 
+•	doc1.txt  script.sh  notes.txt
+•	Output: 
+•	doc1.txt  notes.txt
+________________________________________
+2. Redirection
+Redirection controls where input and output data flows.
+Example 1: Redirect output to a file
+echo "Hello World" > output.txt
+•	Explanation: 
+o	echo "Hello World": Prints "Hello World".
+o	>: Redirects the output to output.txt, overwriting the file if it exists.
+•	Output in File (output.txt): 
+•	Hello World
+Example 2: Append output to a file
+echo "This is a new line" >> output.txt
+•	Explanation: 
+o	>>: Appends the output to output.txt without overwriting.
+•	Output in File (output.txt): 
+•	Hello World
+•	This is a new line
+Example 3: Redirect input from a file
+cat < output.txt
+•	Explanation: 
+o	cat: Displays file contents.
+o	< output.txt: Redirects the input from output.txt.
+•	Output in Terminal: 
+•	Hello World
+•	This is a new line
+________________________________________
+3. Pipes
+Pipes (|) allow chaining commands, passing output from one command as input to another.
+Simple Examples of Pipes
+Example 1: Count lines in a file
+cat output.txt | wc -l
+•	Explanation: 
+o	cat file.txt: Displays file contents.
+o	|: Passes the output to wc -l, which counts lines.
+•	Assume File (file.txt) Contains: 
+•	Hello
+•	World
+•	Welcome to shell scripting
+•	Output: 
+•	3
+Example 2: Display unique lines
+cat output.txt | sort | uniq
+•	Explanation: 
+o	sort: Sorts the file content.
+o	uniq: Removes duplicate lines from the sorted content.
+•	Assume File (file.txt) Contains: 
+•	apple
+•	orange
+•	apple
+•	banana
+•	Output: 
+•	apple
+•	banana
+•	orange
+Example 3: Find a word in a file
+cat output.txt | grep "hello"
+•	Explanation: 
+o	grep "apple": Searches for lines containing the word "hello".
+•	Assume File (file.txt) Contains: 
+•	apple
+•	banana
+•	orange
+•	apple pie
+•	Output: 
+•	apple
+•	apple pie
+Example 4: Count files in a directory
+ls | wc -l
+•	Explanation: 
+o	ls: Lists all files and directories.
+o	wc -l: Counts the number of lines (representing files/directories).
+•	Assume Directory Contains: 
+•	file1.txt
+•	file2.txt
+•	dir1
+•	Output: 
+•	3
+Example 5: Display sorted file names
+ls | sort
+•	Explanation: 
+o	ls: Lists all files and directories.
+o	sort: Sorts the list alphabetically.
+•	Assume Directory Contains: 
+•	file2.txt
+•	file1.txt
+•	dir1
+•	Output: 
+•	dir1
+•	file1.txt
+•	file2.txt
+________________________________________
+4. Command Substitution
+Command substitution uses the output of a command in another.
+Example 1: Print today’s date
+echo "Today's date is $(date)"
+•	Explanation: 
+o	$(date): Captures the output of the date command.
+o	echo: Prints the string with the date.
+•	Output: 
+•	Today's date is Sat Jan 12 14:30:00 UTC 2025
+Example 2: Store command output in a variable
+current_user=$(whoami); echo "Current user is $current_user"
+•	Explanation: 
+o	$(whoami): Gets the current username.
+o	current_user: Stores the username.
+o	echo: Prints the username.
+•	Output: 
+•	Current user is user123
+________________________________________
+5. Sequencing
+Run multiple commands in sequence using ;.
+Example 1: Simple sequence
+echo "Start"; sleep 10; echo "End"
+•	Explanation: 
+o	Commands are separated by ; and executed sequentially.
+o	sleep 2: Delays execution for 2 seconds.
+•	Output: 
+•	Start
+•	(2-second delay)
+•	End
+Example 2: Redirect sequence output
+(date; ls; pwd) > >output.txt
+•	Explanation: 
+o	Groups commands with ;.
+o	>: Redirects all outputs to output.txt.
+•	File Output (output.txt): 
+•	Sat Jan 12 14:30:00 UTC 2025
+•	file1.txt  file2.txt
+•	/home/user
+________________________________________
+6. Grouping Commands
+Grouping commands executes them together as a single unit.
+Example 1: Redirect grouped output
+(echo "Hello"; echo "World") > greetings.txt
+•	Explanation: 
+o	(command1; command2): Groups multiple commands.
+o	>: Redirects output to greetings.txt.
+•	Output in File (greetings.txt): 
+•	Hello
+•	World
+________________________________________
+7. Background Processing
+Run commands in the background using &.
+Example 1: Run a background task
+sleep 30 &
+echo "Background task started."
+•	Explanation: 
+o	sleep 30 &: Runs sleep in the background.
+o	echo: Prints a message immediately.
+•	Output: 
+•	Background task started.
+________________________________________
+8. Shell Programs: Scripts
+Definition:
+A shell script is a file containing a sequence of shell commands. Scripts automate tasks and can combine multiple commands into a single file.
+Steps to Create and Run a Shell Script:
+1.	Create a file: 
+2.	gedit script.sh
+3.	Add commands to the script: 
+4.	echo "Hello World"
+5.	date
+6.	ls
+7.	pwd
+8.	Make the script executable: ./script.sh
+
+9.	chmod +x script.sh
+10.	Run the script: 
+11.	./script.sh
+________________________________________
+9. Subshells
+Subshells are child shells created by the parent shell to execute specific tasks.
+Example:
+pwd
+(cd /; pwd)
+pwd
+•	Explanation: 
+o	The first pwd: Displays the current directory.
+o	(cd /; pwd): Executes cd / in a subshell, temporarily changing the directory.
+o	The second pwd: Shows that the parent shell's directory remains unchanged.
+•	Output: 
+•	/home/user
+•	/
+•	/home/user
+________________________________________
+10. Variables
+Shell supports two types of variables: local and environment.
+Predefined Environment Variables:
+•	$HOME: Pathname of the home directory.
+•	$PATH: Directories to search for commands.
+•	$USER: Username.
+Example:
+echo "HOME=$HOME"
+echo "PATH=$PATH"
+echo "USER=$USER"
+•	Output: 
+•	HOME=/home/user
+•	PATH=/usr/bin:/bin:/usr/local/bin
+•	USER=user123
+Difference Between Local and Environment Variables:
+firstname=John   # Local variable
+export lastname=Doe  # Environment variable
+sh  # Start a new shell
+Inside the new shell:
+echo $firstname   # Will not print anything (local variable not inherited).
+echo $lastname    # Prints "Doe" (environment variable inherited).
+________________________________________
+11. Job Control
+Job control manages processes running in the shell.
+Example 1: List running processes
+(sleep 10; echo "Done") &
+ps
+•	Explanation: 
+o	(sleep 10; echo "Done") &: Runs a background process.
+o	ps: Lists running processes.
+Example 2: Kill a process
+(sleep 10; echo "Done") &
+kill <pid>
+•	Explanation: 
+o	kill <pid>: Terminates the process with the specified PID.
+Example 3: Wait for processes
+(sleep 10; echo "Done 1") &
+(sleep 5; echo "Done 2") &
+wait
+echo "All processes completed."
+•	Explanation: 
+o	wait: Pauses until all background processes complete.
+•	Output: 
+•	Done 2
+•	Done 1
+•	All processes completed.
+________________________________________

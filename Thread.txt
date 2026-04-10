@@ -1,0 +1,189 @@
+Here is a **small lab experiment (same format as your previous ones)** with **separate codes for (a), (b), (c)** 👇
+
+---
+
+# 🧪 Lab 7
+
+**Aim:**
+To write multithreaded programs using **POSIX Thread (pthread) API**.
+
+---
+
+# 📚 Theory (Short)
+
+* A **thread** is a lightweight process
+* Multiple threads run concurrently within a process
+* POSIX threads (`pthread`) are used in C for multithreading
+* Key functions:
+
+  * `pthread_create()` → create thread
+  * `pthread_join()` → wait for thread completion
+
+---
+
+# 🧮 Algorithm
+
+1. Include `pthread.h`
+2. Define thread function
+3. Create thread using `pthread_create()`
+4. Execute thread function
+5. Wait using `pthread_join()`
+6. Display output
+
+---
+
+# 💻 (a) Simple Multithreading Program
+
+```c
+// (a) Simple Thread Creation
+
+#include <stdio.h>
+#include <pthread.h>
+
+void *thread_function(void *arg)
+{
+    printf("Hello from the thread!\n");
+    return NULL;
+}
+
+int main()
+{
+    pthread_t thread;
+
+    pthread_create(&thread, NULL, thread_function, NULL);
+    pthread_join(thread, NULL);
+
+    printf("Thread finished execution\n");
+
+    return 0;
+}
+```
+
+---
+
+# ▶️ Output
+
+```
+Hello from the thread!
+Thread finished execution
+```
+
+---
+
+# 💻 (b) Multithreading with Two Threads
+
+```c
+// (b) Two Threads Example
+
+#include <stdio.h>
+#include <pthread.h>
+
+void *print_message1(void *arg)
+{
+    printf("Thread 1 is running\n");
+    return NULL;
+}
+
+void *print_message2(void *arg)
+{
+    printf("Thread 2 is running\n");
+    return NULL;
+}
+
+int main()
+{
+    pthread_t t1, t2;
+
+    pthread_create(&t1, NULL, print_message1, NULL);
+    pthread_create(&t2, NULL, print_message2, NULL);
+
+    pthread_join(t1, NULL);
+    pthread_join(t2, NULL);
+
+    printf("Both threads completed\n");
+
+    return 0;
+}
+```
+
+---
+
+# ▶️ Output
+
+```
+Thread 1 is running
+Thread 2 is running
+Both threads completed
+```
+
+---
+
+# 💻 (c) Multithreading Program for Sum
+
+```c
+// (c) Sum using Thread
+
+#include <stdio.h>
+#include <pthread.h>
+
+int sum = 0;
+
+void *add_numbers(void *arg)
+{
+    int i;
+    for(i = 1; i <= 5; i++)
+    {
+        sum += i;
+    }
+
+    printf("Sum calculated by thread = %d\n", sum);
+    return NULL;
+}
+
+int main()
+{
+    pthread_t thread;
+
+    pthread_create(&thread, NULL, add_numbers, NULL);
+    pthread_join(thread, NULL);
+
+    printf("Final Sum = %d\n", sum);
+
+    return 0;
+}
+```
+
+---
+
+# ▶️ Output
+
+```
+Sum calculated by thread = 15
+Final Sum = 15
+```
+
+---
+
+# 📊 Result
+
+The multithreading programs were executed successfully using POSIX threads.
+
+---
+
+# 🧠 Viva Tips
+
+* Threads share memory space
+* Faster than processes
+* `pthread_join()` ensures synchronization
+
+---
+
+✅ This is **short, neat, and perfect for lab file**
+
+---
+
+If you want, I can:
+
+* 🔥 Add **one combined program (menu-driven)**
+* 🔥 Give **common errors & debugging tips**
+* 🔥 Provide **very short 1-page revision notes**

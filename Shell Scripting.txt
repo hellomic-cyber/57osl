@@ -1,0 +1,226 @@
+Shell Scripting
+Slide 1: Introduction to Shell Scripting
+What is Shell Scripting?
+•	A script written for a command-line interpreter.
+•	Automates tasks and processes.
+Why Use Shell Scripts?
+•	Simplifies repetitive tasks.
+•	Powerful for system administration.
+•	Integrates commands into a single execution.
+•	Shell scripting is the process of writing a series of commands for a Unix-based shell (such as bash, zsh, or ksh) to execute. Shell scripts are typically used to automate repetitive tasks, streamline workflows, and interact with the system more efficiently. A shell script is essentially a text file containing a sequence of commands that can be executed as a program.
+________________________________________
+Slide 2: Shell Variables
+Definition
+•	Store data like strings, numbers, or results of commands.
+Examples
+Example 1: Basic Variable Assignment
+gedit script1.sh
+name="Renu"
+echo "Hello, $name!"
+chmod +x script1.sh 
+./script1.sh 
+Hello, Renu
+Explanation:
+•	name="Alice": Assigns the value "Alice" to the variable name.
+•	echo "Hello, $name!": 
+•	Prints "Hello, Alice!" by accessing the value of name using $.
+Example 2: Numeric Variables
+gedit script2.sh
+x=10
+y=20
+sum=$((x + y))
+echo "The sum is $sum."
+chmod +x script2.sh 
+./script2.sh
+cat script2.sh
+Explanation:
+•	x=10 and y=20: Assigns numbers to variables x and y.
+•	sum=$((x + y)): Calculates the sum of x and y and stores it in sum.
+•	echo: Prints "The sum is 30."
+Example 3: Command Substitution in Variables
+date_today=$(date)
+echo "Today's date is $date_today."
+Explanation:
+•	$(date): Captures the output of the date command.
+•	date_today=$(date): Stores the result in date_today.
+•	echo: Prints the date.
+Example 4: Exporting Variables
+export greeting="Hello, World!"
+bash -c 'echo "$greeting"'
+Explanation:
+•	export greeting="Hello, World!": Makes greeting available to subshells.
+•	bash -c: Executes a new shell where greeting is accessible.
+
+Example 5: Reading User Input into a Variable
+read -p "Enter your city: " city
+echo "You live in $city."
+Explanation:
+•	read -p: Prompts the user and reads input into city.
+•	echo: Prints the entered city.
+________________________________________
+Slide 3: Command-Line Arguments
+Definition
+•	Input parameters provided at script execution.
+Examples
+Example 1: Displaying Arguments
+echo "The first argument is $1."
+echo "The second argument is $2."
+./arg.sh hello hi
+Explanation:
+•	$1 and $2: Access the first and second arguments passed to the script.
+Example 2: Counting Arguments
+echo "You passed $# arguments."
+
+Explanation:
+•	$#: Displays the number of arguments provided.
+Example 3: Using All Arguments
+echo "All arguments: $@"
+Explanation:
+•	$@: Expands to all arguments passed to the script.
+Example 4: Checking Arguments
+if [ $# -lt 1 ]; then
+ echo "No arguments provided."
+  exit 1
+fi
+echo "Arguments are provided."
+Explanation:
+•	[ $# -lt 1 ]: Checks if fewer than 1 argument is passed.
+•	exit 1: Exits the script with an error code if the condition is true.
+Example 5: Handling Optional Arguments
+name=${1:-Guest}
+echo "Hello, $name!"
+Explanation:
+•	${1:-Guest}: Uses $1 if provided; otherwise, defaults to "Guest".
+________________________________________
+Slide 4: Interactive Input with read
+Definition
+•	Accepts user input during script execution.
+Examples
+Example 1: Basic Input
+read -p "Enter your name: " name
+echo "Hello, $name!"
+Explanation:
+•	Prompts the user and stores the input in name.
+Example 2: Silent Input
+read -sp "Enter password: " password
+echo "\nPassword entered."
+Explanation:
+•	-s: Hides the input (useful for passwords).
+Example 3: Default Input
+read -p "Enter your age [18]: " age
+age=${age:-18}
+echo "Your age is $age."
+Explanation:
+•	age=${age:-18}: Uses 18 as the default if no input is provided.
+Example 4: Input Validation
+read -p "Enter a number: " num
+if ! [[ $num =~ ^[0-9]+$ ]]; then
+  echo "Invalid input!"
+  exit 1
+fi
+echo "You entered $num."
+Explanation:
+•	Validates that num contains only digits using regex.
+Example 5: Multi-Line Input
+echo "Enter your address (end with Ctrl+D):"
+address=$(cat)
+echo "Address: $address"
+Explanation:
+•	Captures multi-line input using cat until Ctrl+D is pressed.
+________________________________________
+
+
+
+
+
+Slide 5: Conditional Statements
+Examples
+Example 1: Basic If-Else
+number=10
+if [ $number -gt 5 ]; then
+  echo "$number is greater than 5."
+else
+  echo "$number is not greater than 5."
+fi
+Explanation:
+•	Checks if number is greater than 5.
+Example 2: String Comparison
+read -p "Enter yes or no: " answer
+if [ "$answer" = "yes" ]; then
+  echo "You agreed."
+else
+  echo "You disagreed."
+fi
+Explanation:
+•	Compares strings using =.
+Example 3: Nested Conditions
+score=85
+if [ $score -ge 90 ]; then
+  echo "Grade: A"
+elif [ $score -ge 80 ]; then
+  echo "Grade: B"
+else
+  echo "Grade: C"
+fi
+Explanation:
+•	Uses elif for multiple conditions.
+Example 4: Case Statement
+read -p "Enter a number: " num
+case $num in
+  1) echo "You entered one." ;;
+  2) echo "You entered two." ;;
+  *) echo "Invalid number." ;;
+esac
+Explanation:
+•	Matches input against predefined cases.
+Example 5: File Existence Check
+file="myfile.txt"
+if [ -e "$file" ]; then
+  echo "$file exists."
+else
+  echo "$file does not exist."
+fi
+Explanation:
+•	Checks if myfile.txt exists using -e.
+________________________________________
+Slide 6: Loops
+Examples
+Example 1: For Loop Over a Range
+for i in {1..5}; do
+  echo "Count: $i"
+done
+Explanation:
+•	Iterates over numbers 1 to 5.
+Example 2: While Loop with a Counter
+counter=5
+while [ $counter -gt 0 ]; do
+  echo "Countdown: $counter"
+  ((counter--))
+done
+Explanation:
+•	Decrements counter in each iteration.
+Example 3: Until Loop
+counter=1
+until [ $counter -gt 5 ]; do
+  echo "Counter: $counter"
+  ((counter++))
+done
+Explanation:
+•	Runs until counter exceeds 5.
+Example 4: Loop Over Files
+for file in *.txt; do
+  echo "Processing $file"
+done
+Explanation:
+•	Iterates over all .txt files in the current directory.
+Example 5: Infinite Loop with Break
+while :; do
+  read -p "Enter a number (0 to exit): " num
+  if [ $num -eq 0 ]; then
+    break
+  fi
+  echo "You entered $num."
+done
+Explanation:
+•	Runs indefinitely until the user enters 0.
+________________________________________

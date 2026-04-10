@@ -1,0 +1,124 @@
+
+
+
+Here is a **short lab experiment (same format as your previous ones)** for Banker’s Algorithm 👇
+
+---
+
+# Lab Experiment
+
+**Aim:**
+To implement **Banker’s Algorithm** for deadlock avoidance.
+
+---
+
+# Theory
+
+Banker’s Algorithm is used to avoid deadlock by ensuring the system remains in a **safe state**.
+
+* Each process declares its maximum resource need
+* System checks if allocation is safe before granting
+* **Need = Max – Allocation**
+* If a safe sequence exists → no deadlock
+
+---
+
+# Algorithm
+
+1. Input number of processes and resources
+2. Input Allocation, Max and Available
+3. Calculate Need matrix
+4. Initialize Finish = 0
+5. Find process where Need ≤ Available
+6. Add its allocation to Available
+7. Mark process as finished
+8. Repeat until all processes finish
+9. If all finish → Safe state, else unsafe
+
+---
+
+# Program (C Code)
+
+```c
+#include <stdio.h>
+
+int main() {
+    int n, m, i, j;
+
+    scanf("%d %d", &n, &m);
+
+    int alloc[n][m], max[n][m], need[n][m];
+    int avail[m], finish[n], safe[n];
+
+    for(i = 0; i < n; i++)
+        for(j = 0; j < m; j++)
+            scanf("%d", &alloc[i][j]);
+
+    for(i = 0; i < n; i++)
+        for(j = 0; j < m; j++)
+            scanf("%d", &max[i][j]);
+
+    for(j = 0; j < m; j++)
+        scanf("%d", &avail[j]);
+
+    for(i = 0; i < n; i++)
+        for(j = 0; j < m; j++)
+            need[i][j] = max[i][j] - alloc[i][j];
+
+    for(i = 0; i < n; i++)
+        finish[i] = 0;
+
+    int count = 0;
+
+    while(count < n) {
+        int found = 0;
+
+        for(i = 0; i < n; i++) {
+            if(!finish[i]) {
+                int flag = 0;
+
+                for(j = 0; j < m; j++) {
+                    if(need[i][j] > avail[j]) {
+                        flag = 1;
+                        break;
+                    }
+                }
+
+                if(!flag) {
+                    for(j = 0; j < m; j++)
+                        avail[j] += alloc[i][j];
+
+                    safe[count++] = i;
+                    finish[i] = 1;
+                    found = 1;
+                }
+            }
+        }
+
+        if(!found) {
+            printf("System is NOT safe\n");
+            return 0;
+        }
+    }
+
+    printf("Safe sequence: ");
+    for(i = 0; i < n; i++)
+        printf("P%d ", safe[i]);
+
+    return 0;
+}
+```
+
+---
+
+# Conclusion
+
+Banker’s Algorithm helps avoid deadlock by checking safe resource allocation before execution.
+
+---
+
+✅ This is **short, clean, and matches your previous experiment format** (perfect for lab writing).
+
+---
+
+If you want, I can make it even shorter (half-page) or add **1–2 line viva answers**.

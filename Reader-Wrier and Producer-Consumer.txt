@@ -1,0 +1,257 @@
+Here is a **reduced (short & clean) version** of your Lab 10 & 11 experiment, keeping all key points for writing in your lab file:
+
+---
+
+# Lab 10 & 11
+
+**Aim:**
+To write a program to demonstrate:
+
+1. Producer-Consumer Problem
+2. Readers-Writers Problem 
+
+---
+
+# Theory
+
+## 1. Producer-Consumer Problem
+
+This problem deals with synchronization between two processes:
+
+* **Producer:** Produces data and stores in buffer
+* **Consumer:** Consumes data from buffer
+
+**Key Points:**
+
+* Shared buffer (circular queue)
+* Producers work only if buffer is **not full**
+* Consumers work only if buffer is **not empty**
+* Synchronization is achieved using semaphores:
+
+  * `mutex` → for mutual exclusion
+  * `empty` → count of empty slots
+  * `full` → count of filled slots 
+
+---
+
+## Algorithm (Producer-Consumer)
+
+1. Start the program
+2. Initialize variables and semaphores
+3. Input number of items
+4. Define producer function (add items)
+5. Define consumer function (remove items)
+6. Ensure synchronization using semaphores
+7. Execute producer and consumer
+8. Stop the program 
+
+---
+
+## 2. Readers-Writers Problem
+
+This problem manages access to a shared resource (like a file).
+
+**Key Points:**
+
+* Multiple **readers** can access simultaneously
+* Only one **writer** can access at a time
+* No reader is allowed while writing
+
+**Problem:**
+
+* Conflict occurs when writer and reader access together
+
+**Solution:**
+
+* Use synchronization (semaphores + mutex)
+
+---
+
+## Initialization
+
+* `wrt = 1` → controls writer access
+* `mutex` → protects read count
+* `readcount = 0` → number of active readers 
+
+---
+
+## Algorithm (Readers-Writers)
+
+### Writer:
+
+1. wait(wrt)
+2. Perform writing
+3. signal(wrt)
+
+### Reader:
+
+1. wait(mutex)
+2. Increment readcount
+3. If first reader → wait(wrt)
+4. signal(mutex)
+5. Perform reading
+6. wait(mutex)
+7. Decrement readcount
+8. If last reader → signal(wrt)
+9. signal(mutex) 
+
+---
+
+# Conclusion
+
+* Synchronization is required to avoid data inconsistency
+* Producer-Consumer uses buffer control with semaphores
+* Readers-Writers ensures safe concurrent access
+
+---
+
+✅ This version is **much shorter (about 60% reduced)** and ideal for lab writing.
+
+---
+
+If you want, I can also give:
+
+* **Viva questions + answers (very important for exams)**
+* **Even 1-page ultra-short version**
+* **Clean C code (error-free) for both problems**
+
+
+
+producer-consumer
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <pthread.h>
+#include <semaphore.h>
+
+#define SIZE 5
+
+int buffer[SIZE];
+int in = 0, out = 0;
+
+sem_t empty, full;
+pthread_mutex_t mutex;
+
+void *producer(void *arg) {
+    int item;
+    for(int i = 0; i < 5; i++) {
+        item = rand() % 100;
+
+        sem_wait(&empty);
+        pthread_mutex_lock(&mutex);
+
+        buffer[in] = item;
+        printf("Produced: %d\n", item);
+        in = (in + 1) % SIZE;
+
+        pthread_mutex_unlock(&mutex);
+        sem_post(&full);
+    }
+}
+
+void *consumer(void *arg) {
+    int item;
+    for(int i = 0; i < 5; i++) {
+
+        sem_wait(&full);
+        pthread_mutex_lock(&mutex);
+
+        item = buffer[out];
+        printf("Consumed: %d\n", item);
+        out = (out + 1) % SIZE;
+
+        pthread_mutex_unlock(&mutex);
+        sem_post(&empty);
+    }
+}
+
+int main() {
+    pthread_t p, c;
+
+    sem_init(&empty, 0, SIZE);
+    sem_init(&full, 0, 0);
+    pthread_mutex_init(&mutex, NULL);
+
+    pthread_create(&p, NULL, producer, NULL);
+    pthread_create(&c, NULL, consumer, NULL);
+
+    pthread_join(p, NULL);
+    pthread_join(c, NULL);
+
+    sem_destroy(&empty);
+    sem_destroy(&full);
+    pthread_mutex_destroy(&mutex);
+
+    return 0;
+}
+
+
+Reader-Writer
+
+#include <stdio.h>
+#include <pthread.h>
+#include <semaphore.h>
+
+sem_t wrt;
+pthread_mutex_t mutex;
+
+int readcount = 0;
+int data = 1;
+
+void *reader(void *arg) {
+    int id = *((int *)arg);
+
+    pthread_mutex_lock(&mutex);
+    readcount++;
+
+    if(readcount == 1)
+        sem_wait(&wrt);
+
+    pthread_mutex_unlock(&mutex);
+
+    printf("Reader %d reads data = %d\n", id, data);
+
+    pthread_mutex_lock(&mutex);
+    readcount--;
+
+    if(readcount == 0)
+        sem_post(&wrt);
+
+    pthread_mutex_unlock(&mutex);
+}
+
+void *writer(void *arg) {
+    int id = *((int *)arg);
+
+    sem_wait(&wrt);
+
+    data *= 2;
+    printf("Writer %d modified data to %d\n", id, data);
+
+    sem_post(&wrt);
+}
+
+int main() {
+    pthread_t r[3], w[2];
+    int i, id[3] = {1,2,3};
+
+    pthread_mutex_init(&mutex, NULL);
+    sem_init(&wrt, 0, 1);
+
+    for(i = 0; i < 3; i++)
+        pthread_create(&r[i], NULL, reader, &id[i]);
+
+    for(i = 0; i < 2; i++)
+        pthread_create(&w[i], NULL, writer, &id[i]);
+
+    for(i = 0; i < 3; i++)
+        pthread_join(r[i], NULL);
+
+    for(i = 0; i < 2; i++)
+        pthread_join(w[i], NULL);
+
+    pthread_mutex_destroy(&mutex);
+    sem_destroy(&wrt);
+
+    return 0;
+}
